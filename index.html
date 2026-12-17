@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#000000">
@@ -232,9 +231,10 @@ body.tela .beach{margin-top:16px}
 <script>
 /* ============ CONFIGURAÇÃO BÁSICA ============ */
 const MAX_PLAYERS = 20;
-/*VRQ-DEFAULTS*/const DEFAULTS={"title": "Quiz Vertical Rio", "timer": 30, "pin": "2026", "questions": [{"id": "q1", "text": "Qual é a data do 1º voo da Vertical Rio?", "options": ["14/03/2017", "26/07/2017", "26/07/2018", "12/10/2016"], "correct": 1, "points": 1}, {"id": "q2", "text": "Quantas toneladas foram retiradas do oceano para produzir as tábuas do deck do terminal atual?", "options": ["Aproximadamente 2 toneladas", "Aproximadamente 7 toneladas", "Aproximadamente 12 toneladas", "Aproximadamente 20 toneladas"], "correct": 1, "points": 1}, {"id": "q3", "text": "Quantos seguidores a Vertical Rio tem no Instagram neste momento?", "options": ["ATUALIZAR — opção 1", "ATUALIZAR — opção 2 (certa)", "ATUALIZAR — opção 3", "ATUALIZAR — opção 4"], "correct": 1, "points": 1}, {"id": "q4", "text": "Quem foi o passageiro com mais seguidores que já voou com a Vertical Rio?", "options": ["Alessandra Ambrósio", "Gisele Bündchen", "Flávia Pavanelli", "Ivete Sangalo"], "correct": 2, "points": 1}, {"id": "q5", "text": "Qual é o prefixo da aeronave verde?", "options": ["PT-YHN", "PS-ERR", "PP-MMM", "PR-HLN"], "correct": 1, "points": 1}, {"id": "q6", "text": "O que está escrito na bandeira da sala de equipamento?", "options": ["Fly high, dream higher", "The sky is not the limit", "Let your dreams take flight", "Rio from above"], "correct": 2, "points": 1}, {"id": "q7", "text": "Quem é o parente do Pedro que aparece no vídeo de briefing?", "options": ["Alice — prima", "Alice — irmã", "Ana — irmã", "Clara — mãe"], "correct": 1, "points": 1}, {"id": "q8", "text": "Qual foi o maior número de voos realizados em 1 dia?", "options": ["14", "19", "23", "27"], "correct": 1, "points": 1}, {"id": "q9", "text": "Qual é a forma correta de se referir ao conjunto de pás do helicóptero?", "options": ["Hélice principal e hélice traseira", "Pás e contrapás", "Rotor principal e rotor de cauda", "Turbina e hélice"], "correct": 2, "points": 1}, {"id": "q10", "text": "Em que mês a Vertical Rio realizou o milésimo voo já com o novo terminal?", "options": ["Dezembro de 2023", "Fevereiro de 2024", "Junho de 2024", "Janeiro de 2025"], "correct": 1, "points": 1}, {"id": "q11", "text": "E o voo de número 2.000 com o novo terminal, foi em qual mês?", "options": ["Julho de 2024", "Novembro de 2024", "Janeiro de 2025", "Março de 2025"], "correct": 2, "points": 1}, {"id": "q12", "text": "Quantas aeronaves já foram utilizadas pela VR em parceria com a HLN?", "options": ["2", "3", "4", "6"], "correct": 2, "points": 1}, {"id": "q13", "text": "Qual destes prefixos NÃO é de uma aeronave já usada pela VR com a HLN?", "options": ["PT-YHN", "PP-MMM", "PR-HLN", "PR-VRJ"], "correct": 3, "points": 1}, {"id": "q14", "text": "Qual é a distância, em km, que o helicóptero percorre indo e voltando?", "options": ["35 km", "48 km", "61 km", "90 km"], "correct": 2, "points": 1}, {"id": "q15", "text": "BÔNUS: Qual era o animal que o Pedro vendia na escola para os “coleguinhas”?", "options": ["Minhocas", "Formigas", "Hamsters", "Peixinhos"], "correct": 1, "points": 2}]};/*/VRQ-DEFAULTS*/
+/*VRQ-DEFAULTS*/const DEFAULTS={"title":"Quiz Vertical Rio","timer":30,"pin":"2026","questions":[{"id":"q1","text":"Qual é a data do 1º voo da Vertical Rio?","options":["14/03/2017","26/07/2017","26/07/2018","12/10/2016"],"correct":1,"points":1},{"id":"q2","text":"Quantas toneladas foram retiradas do oceano para produzir as tábuas do deck do terminal atual?","options":["Aproximadamente 2 toneladas","Aproximadamente 7 toneladas","Aproximadamente 12 toneladas","Aproximadamente 20 toneladas"],"correct":1,"points":1},{"id":"q3","text":"Quantos seguidores a Vertical Rio tem no Instagram neste momento?","options":["145 MIL ","148 MIL","137 MIL","150 MIL"],"correct":1,"points":1},{"id":"q4","text":"Quantos views teve o vídeo mais engajado no Instagram da Vertical? ","options":["S2 Rio - 1 milhão","Até as núvens - 1.5 milhão","Contagem Carnaval - 1.3 milhão","Acho que nem precisa de legenda - 1.8 milhão"],"correct":2,"points":1},{"id":"q5","text":"Qual é o prefixo da aeronave verde?","options":["PT-YHN","PS-ERR","PP-MMM","PR-HLN"],"correct":1,"points":1},{"id":"q13","text":"No alfabeto fonético (utilizado na aviação) como falamos a sigla do PT-YHN","options":["PANETONE TORTA - YAMÃ HORTA NATAL","PATO TARTARUGA - YAK HIPOPOTAMO NATUREZA","PETROPOLIS TERESOPOLIS - YORK HORTO NITEROI","PAPA TANGO - YANKE HOTEL NOVEMBER "],"correct":3,"points":1},{"id":"q6","text":"O que está escrito na bandeira na sala de briefing 2?","options":["Fly high, dream higher","The sky is not the limit","Let your dreams take flight","Rio from above"],"correct":2,"points":2},{"id":"q7","text":"Qual é a collab que mais vende por cupom? ","options":["AMANDA ","VAZAONDE","RIOPARAARGENTINOS","AIRCREW"],"correct":1,"points":1},{"id":"q8","text":"Qual foi o maior número de voos realizados em 1 dia?","options":["19","24","26","27"],"correct":1,"points":2},{"id":"q9","text":"Qual é a forma correta de se referir ao conjunto de pás do helicóptero?","options":["Hélice principal e hélice traseira","Pás e contrapás","Rotor principal e rotor de cauda","Turbina e hélice"],"correct":2,"points":3},{"id":"q10","text":"Em que mês a Vertical Rio realizou o milésimo voo já com o novo terminal?","options":["Dezembro de 2023","Fevereiro de 2024","Junho de 2024","Janeiro de 2025"],"correct":1,"points":1},{"id":"q11","text":"E o voo de número 5000 com o novo terminal, foi em qual mês?","options":["Maio de 2026","Março de 2026","Setembro de 2026","Novembro de 2026"],"correct":2,"points":2},{"id":"q12","text":"Quantas aeronaves já foram utilizadas pela VR em parceria com a HLN?","options":["2","3","4","6"],"correct":2,"points":1},{"id":"q14","text":"Qual é a distância, em km, que o helicóptero percorre indo e voltando na rota de 45 minutos? (aproximadamente)","options":["33 km","65 km","97 km","154 km"],"correct":2,"points":1},{"id":"q15","text":"Qual a cor do 2o helicoptero","options":["Azul","Amarelo","Laranja","Vermelho"],"correct":1,"points":1},{"id":"qj6pbq4mz5cqv","text":"Qual foi o 3o país que mais voou com a Vertical Rio em 2026","options":["Reino Unido","Brasil","Alemanha","China"],"correct":0,"points":2},{"id":"qs3iobcuhz1hu","text":"Quais são as 4 cores que usamos para as pulseiras dos passageiros? ","options":["verde - amarelo - azul - branco","preto - branco - cinza - azul","verde - amarelo - vermelho - branco","verde - amarelo - branco - preto"],"correct":3,"points":1},{"id":"qqnwr525k1036","text":"Em 2024 a Vertical Rio realizou uma parceria com uma grande personalidade portuguesa, quem foi?","options":["Cristiano Ronaldo","Cristina Ferrereira","Jorge Jesus","Amanda (@amandinha)"],"correct":1,"points":1}]};/*/VRQ-DEFAULTS*/
 const DEFAULT_PIN=String(DEFAULTS.pin||'2026');
 const DEFAULT_Q=DEFAULTS.questions;
+const FILE_HASH=String(h32(JSON.stringify({t:DEFAULTS.title,m:DEFAULTS.timer,p:DEFAULTS.pin,q:DEFAULTS.questions})));
 const SRC_SNAPSHOT='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 
 const COLORS=[['Laranja','#F26B1D'],['Azul','#1D6FF2'],['Verde','#16A34A'],['Vermelho','#DC2626'],['Roxo','#7C3AED'],['Rosa','#EC4899'],['Amarelo','#EAB308'],['Turquesa','#0891B2'],['Marrom','#92400E'],['Grafite','#374151']];
@@ -337,7 +337,20 @@ function setNet(){
 }
 
 /* ============ JOGO ============ */
-function defaultState(){const c=cloudCfg||DEFAULTS;return {v:1,title:c.title||'Quiz Vertical Rio',phase:'lobby',qIndex:-1,openedAt:0,revealed:[],timer:+c.timer||0,locked:false,pin:String(c.pin||DEFAULT_PIN),questions:clone(c.questions),_savedAt:c.savedAt||0}}
+function defaultState(){const c=cloudCfg||DEFAULTS;return {v:1,title:c.title||'Quiz Vertical Rio',phase:'lobby',qIndex:-1,openedAt:0,revealed:[],timer:+c.timer||0,locked:false,pin:String(c.pin||DEFAULT_PIN),questions:clone(c.questions),_savedAt:c.savedAt||0,_defHash:FILE_HASH}}
+/* arquivo novo (perguntas diferentes) substitui a partida salva quando ela está na sala de espera ou encerrada */
+let fileSynced=false;
+function syncFromFile(){
+  const S=Store.state;if(fileSynced||!S||!Store.ready||!Store.online)return false;
+  if(S._defHash===FILE_HASH){fileSynced=true;return false}
+  if(S.phase!=='lobby'&&S.phase!=='final')return false;
+  fileSynced=true;
+  Store.setState({...S,title:DEFAULTS.title,timer:+DEFAULTS.timer||0,pin:String(DEFAULTS.pin||DEFAULT_PIN),questions:clone(DEFAULTS.questions),phase:'lobby',qIndex:-1,revealed:[],openedAt:0,_defHash:FILE_HASH,_savedAt:Date.now()});
+  Object.entries(Store.players).forEach(([id,p])=>Store.setPlayer(id,{...p,answers:{}}));
+  setTimeout(()=>toast('Perguntas atualizadas pelo arquivo: '+DEFAULTS.questions.length+' perguntas'),300);
+  if(MODE==='mod'&&modTab==='perg')setTimeout(buildEditor,50);
+  return true;
+}
 /* ---- salvar na nuvem do artifact + baixar arquivo atualizado ---- */
 let cloud=null,cloudCfg=null;
 async function initCloud(){
@@ -434,6 +447,9 @@ const LM=[
  ['Pedra Bonita','<path d="M3 38Q19 21 35 29Q47 22 61 38"/><path d="M26 7L46 11L35 15Z"/><path d="M36 13V18"/>'],
  ['Bondinho de Santa Teresa','<path d="M6 6H58M33 14L37 6"/><rect x="14" y="14" width="36" height="16" rx="3"/><path d="M20 19H26M30 19H36M40 19H45M10 35H54"/><circle cx="22" cy="31" r="2.6"/><circle cx="42" cy="31" r="2.6"/>'],
  ['Praia da Barra','<path d="M6 22V10H12V22M14 22V5H20V22M44 22V12H50V22M52 22V8H58V22"/><path d="M2 22H62M2 29Q10 25 18 29T34 29T50 29T66 29M2 36H62"/><circle cx="32" cy="13" r="5" fill="#F26B1D" stroke="none"/>'],
+ ['Sambódromo','<path d="M6 36V21Q19 4 32 21Q45 4 58 21V36M2 36H62M14 36V26M50 36V26"/><circle cx="20" cy="8" r="1.5" fill="#F26B1D" stroke="none"/><circle cx="44" cy="6" r="1.5" fill="#1D6FF2" stroke="none"/><circle cx="32" cy="4" r="1.5" fill="#EAB308" stroke="none"/>'],
+ ['Forte de Copacabana','<path d="M6 30V22H13V18H19V22H45V18H51V22H58V30Z"/><path d="M32 22V8"/><path d="M32 8L41 11L32 14Z" fill="#F26B1D" stroke="#F26B1D"/><path d="M2 36Q10 32 18 36T34 36T50 36T66 36"/>'],
+ ['Pedra da Gávea','<path d="M3 38Q8 16 28 10Q48 6 61 38"/><path d="M27 19Q30 17 33 19M38 18Q41 16 44 18M30 27Q36 30 42 26"/>'],
  ['Jardim Botânico','<path d="M10 37V12M22 37V16M42 37V16M54 37V12M10 12Q5 8 3 11M10 12Q15 8 17 11M54 12Q49 8 47 11M54 12Q59 8 61 11M22 16Q18 13 16 15M22 16Q26 13 28 15M42 16Q38 13 36 15M42 16Q46 13 48 15M4 37H60"/>']
 ];
 const LM_END=['Heliponto Vertical Rio','<circle cx="32" cy="22" r="15"/><path d="M26 15V29M38 15V29M26 22H38" stroke="#F26B1D" stroke-width="2.6"/>'];
@@ -902,11 +918,9 @@ setInterval(tick,250);
   me.id=idStore.get();
   try{viewerId=sessionStorage.getItem('vrq_viewer')||('v'+uid());sessionStorage.setItem('vrq_viewer',viewerId)}catch(e){viewerId='v'+uid()}
   const R0=MODE==='mod'?renderMod:MODE==='tela'?renderTela:renderPlayer;
-  const R=()=>{if(Store.ready&&Store.online&&!Store.state&&!initDone){initDone=true;Store.setState(defaultState());return}R0()};
+  const R=()=>{if(Store.ready&&Store.online&&!Store.state&&!initDone){initDone=true;fileSynced=true;Store.setState(defaultState());return}if(syncFromFile())return;R0()};
   Store.on(R);R();
   initCloud();
   Store.on(()=>{if(cloudCfg)applyCloud()});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
