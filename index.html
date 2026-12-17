@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#000000">
 <title>Quiz Vertical Rio</title>
+<meta name="claude:search" content="Quiz de fim de ano da Vertical Rio: jogadores montam um boneco, esperam numa praia de Copacabana animada e respondem perguntas de múltipla escolha num tabuleiro com pontos turísticos do Rio. Tem painel de moderador e modo telão.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <style>
@@ -231,25 +232,10 @@ body.tela .beach{margin-top:16px}
 <script>
 /* ============ CONFIGURAÇÃO BÁSICA ============ */
 const MAX_PLAYERS = 20;
-const DEFAULT_PIN = '2026';
-
-const DEFAULT_Q = [
- {id:'q1', text:'Qual é a data do 1º voo da Vertical Rio?', options:['14/03/2017','26/07/2017','26/07/2018','12/10/2016'], correct:1, points:1},
- {id:'q2', text:'Quantas toneladas foram retiradas do oceano para produzir as tábuas do deck do terminal atual?', options:['Aproximadamente 2 toneladas','Aproximadamente 7 toneladas','Aproximadamente 12 toneladas','Aproximadamente 20 toneladas'], correct:1, points:1},
- {id:'q3', text:'Quantos seguidores a Vertical Rio tem no Instagram neste momento?', options:['ATUALIZAR — opção 1','ATUALIZAR — opção 2 (certa)','ATUALIZAR — opção 3','ATUALIZAR — opção 4'], correct:1, points:1},
- {id:'q4', text:'Quem foi o passageiro com mais seguidores que já voou com a Vertical Rio?', options:['Alessandra Ambrósio','Gisele Bündchen','Flávia Pavanelli','Ivete Sangalo'], correct:2, points:1},
- {id:'q5', text:'Qual é o prefixo da aeronave verde?', options:['PT-YHN','PS-ERR','PP-MMM','PR-HLN'], correct:1, points:1},
- {id:'q6', text:'O que está escrito na bandeira da sala de equipamento?', options:['Fly high, dream higher','The sky is not the limit','Let your dreams take flight','Rio from above'], correct:2, points:1},
- {id:'q7', text:'Quem é o parente do Pedro que aparece no vídeo de briefing?', options:['Alice — prima','Alice — irmã','Ana — irmã','Clara — mãe'], correct:1, points:1},
- {id:'q8', text:'Qual foi o maior número de voos realizados em 1 dia?', options:['14','19','23','27'], correct:1, points:1},
- {id:'q9', text:'Qual é a forma correta de se referir ao conjunto de pás do helicóptero?', options:['Hélice principal e hélice traseira','Pás e contrapás','Rotor principal e rotor de cauda','Turbina e hélice'], correct:2, points:1},
- {id:'q10', text:'Em que mês a Vertical Rio realizou o milésimo voo já com o novo terminal?', options:['Dezembro de 2023','Fevereiro de 2024','Junho de 2024','Janeiro de 2025'], correct:1, points:1},
- {id:'q11', text:'E o voo de número 2.000 com o novo terminal, foi em qual mês?', options:['Julho de 2024','Novembro de 2024','Janeiro de 2025','Março de 2025'], correct:2, points:1},
- {id:'q12', text:'Quantas aeronaves já foram utilizadas pela VR em parceria com a HLN?', options:['2','3','4','6'], correct:2, points:1},
- {id:'q13', text:'Qual destes prefixos NÃO é de uma aeronave já usada pela VR com a HLN?', options:['PT-YHN','PP-MMM','PR-HLN','PR-VRJ'], correct:3, points:1},
- {id:'q14', text:'Qual é a distância, em km, que o helicóptero percorre indo e voltando?', options:['35 km','48 km','61 km','90 km'], correct:2, points:1},
- {id:'q15', text:'BÔNUS: Qual era o animal que o Pedro vendia na escola para os “coleguinhas”?', options:['Minhocas','Formigas','Hamsters','Peixinhos'], correct:1, points:2}
-];
+/*VRQ-DEFAULTS*/const DEFAULTS={"title": "Quiz Vertical Rio", "timer": 30, "pin": "2026", "questions": [{"id": "q1", "text": "Qual é a data do 1º voo da Vertical Rio?", "options": ["14/03/2017", "26/07/2017", "26/07/2018", "12/10/2016"], "correct": 1, "points": 1}, {"id": "q2", "text": "Quantas toneladas foram retiradas do oceano para produzir as tábuas do deck do terminal atual?", "options": ["Aproximadamente 2 toneladas", "Aproximadamente 7 toneladas", "Aproximadamente 12 toneladas", "Aproximadamente 20 toneladas"], "correct": 1, "points": 1}, {"id": "q3", "text": "Quantos seguidores a Vertical Rio tem no Instagram neste momento?", "options": ["ATUALIZAR — opção 1", "ATUALIZAR — opção 2 (certa)", "ATUALIZAR — opção 3", "ATUALIZAR — opção 4"], "correct": 1, "points": 1}, {"id": "q4", "text": "Quem foi o passageiro com mais seguidores que já voou com a Vertical Rio?", "options": ["Alessandra Ambrósio", "Gisele Bündchen", "Flávia Pavanelli", "Ivete Sangalo"], "correct": 2, "points": 1}, {"id": "q5", "text": "Qual é o prefixo da aeronave verde?", "options": ["PT-YHN", "PS-ERR", "PP-MMM", "PR-HLN"], "correct": 1, "points": 1}, {"id": "q6", "text": "O que está escrito na bandeira da sala de equipamento?", "options": ["Fly high, dream higher", "The sky is not the limit", "Let your dreams take flight", "Rio from above"], "correct": 2, "points": 1}, {"id": "q7", "text": "Quem é o parente do Pedro que aparece no vídeo de briefing?", "options": ["Alice — prima", "Alice — irmã", "Ana — irmã", "Clara — mãe"], "correct": 1, "points": 1}, {"id": "q8", "text": "Qual foi o maior número de voos realizados em 1 dia?", "options": ["14", "19", "23", "27"], "correct": 1, "points": 1}, {"id": "q9", "text": "Qual é a forma correta de se referir ao conjunto de pás do helicóptero?", "options": ["Hélice principal e hélice traseira", "Pás e contrapás", "Rotor principal e rotor de cauda", "Turbina e hélice"], "correct": 2, "points": 1}, {"id": "q10", "text": "Em que mês a Vertical Rio realizou o milésimo voo já com o novo terminal?", "options": ["Dezembro de 2023", "Fevereiro de 2024", "Junho de 2024", "Janeiro de 2025"], "correct": 1, "points": 1}, {"id": "q11", "text": "E o voo de número 2.000 com o novo terminal, foi em qual mês?", "options": ["Julho de 2024", "Novembro de 2024", "Janeiro de 2025", "Março de 2025"], "correct": 2, "points": 1}, {"id": "q12", "text": "Quantas aeronaves já foram utilizadas pela VR em parceria com a HLN?", "options": ["2", "3", "4", "6"], "correct": 2, "points": 1}, {"id": "q13", "text": "Qual destes prefixos NÃO é de uma aeronave já usada pela VR com a HLN?", "options": ["PT-YHN", "PP-MMM", "PR-HLN", "PR-VRJ"], "correct": 3, "points": 1}, {"id": "q14", "text": "Qual é a distância, em km, que o helicóptero percorre indo e voltando?", "options": ["35 km", "48 km", "61 km", "90 km"], "correct": 2, "points": 1}, {"id": "q15", "text": "BÔNUS: Qual era o animal que o Pedro vendia na escola para os “coleguinhas”?", "options": ["Minhocas", "Formigas", "Hamsters", "Peixinhos"], "correct": 1, "points": 2}]};/*/VRQ-DEFAULTS*/
+const DEFAULT_PIN=String(DEFAULTS.pin||'2026');
+const DEFAULT_Q=DEFAULTS.questions;
+const SRC_SNAPSHOT='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 
 const COLORS=[['Laranja','#F26B1D'],['Azul','#1D6FF2'],['Verde','#16A34A'],['Vermelho','#DC2626'],['Roxo','#7C3AED'],['Rosa','#EC4899'],['Amarelo','#EAB308'],['Turquesa','#0891B2'],['Marrom','#92400E'],['Grafite','#374151']];
 const SKINS=['#F9D7BE','#EBB58E','#C98B5E','#9A6240','#5E3A24'];
@@ -351,7 +337,34 @@ function setNet(){
 }
 
 /* ============ JOGO ============ */
-function defaultState(){return {v:1,title:'Quiz Vertical Rio',phase:'lobby',qIndex:-1,openedAt:0,revealed:[],timer:30,locked:false,pin:DEFAULT_PIN,questions:clone(DEFAULT_Q)}}
+function defaultState(){const c=cloudCfg||DEFAULTS;return {v:1,title:c.title||'Quiz Vertical Rio',phase:'lobby',qIndex:-1,openedAt:0,revealed:[],timer:+c.timer||0,locked:false,pin:String(c.pin||DEFAULT_PIN),questions:clone(c.questions),_savedAt:c.savedAt||0}}
+/* ---- salvar na nuvem do artifact + baixar arquivo atualizado ---- */
+let cloud=null,cloudCfg=null;
+async function initCloud(){
+  try{if(!window.claude||!window.claude.use)return;cloud=await window.claude.use('db');if(!cloud)return;
+    const snap=await cloud.doc('quiz/config').get();if(snap.exists){cloudCfg=snap.data();applyCloud()}}catch(e){}
+}
+function applyCloud(){
+  const S=Store.state;if(!cloudCfg||!S||!Store.ready)return;
+  if((S._savedAt||0)>=(cloudCfg.savedAt||0))return;
+  const qIndex=Math.min(S.qIndex,cloudCfg.questions.length-1);
+  Store.setState({...S,questions:clone(cloudCfg.questions),title:cloudCfg.title,timer:+cloudCfg.timer||0,pin:String(cloudCfg.pin),_savedAt:cloudCfg.savedAt,qIndex});
+  if(MODE==='mod'&&modTab==='perg')buildEditor();
+}
+async function saveCloud(cfg){if(!cloud)return false;try{await cloud.doc('quiz/config').set(cfg);cloudCfg=cfg;return true}catch(e){return false}}
+async function getSource(){
+  for(const u of [location.pathname,'index.html']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const t=await r.text();if(t.includes('/*VRQ-DEFAULTS*/'))return t}}catch(e){}}
+  return SRC_SNAPSHOT;
+}
+async function downloadUpdated(cfg){
+  const src=await getSource();
+  const json=JSON.stringify({title:cfg.title,timer:cfg.timer,pin:cfg.pin,questions:cfg.questions}).replace(/</g,'\\u003c');
+  const out=src.replace(/\/\*VRQ-DEFAULTS\*\/[\s\S]*?\/\*\/VRQ-DEFAULTS\*\//,()=>'/*VRQ-DEFAULTS*/const DEFAULTS='+json+';/*/VRQ-DEFAULTS*/');
+  if(!out.includes('const DEFAULTS='+json)){toast('Não consegui montar o arquivo');return}
+  let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:'index.html',data:out});toast('Arquivo baixado: index.html')}catch(e){toast(e&&e.code==='declined'?'Download cancelado':'Não foi possível baixar aqui')}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Arquivo baixado: index.html')}catch(e){toast('Não foi possível baixar aqui')}
+}
 const S_=()=>Store.state;
 function curQ(){const S=S_();return S&&S.questions?S.questions[S.qIndex]:null}
 function maxPts(S){return Math.max(1,(S.questions||[]).reduce((s,q)=>s+(+q.points||1),0))}
@@ -544,7 +557,9 @@ function onEmotes(){
 
 /* ============ MODO ============ */
 const params=new URLSearchParams(location.search);
-const MODE=params.has('mod')?'mod':params.has('tela')?'tela':'player';
+const HASH=location.hash.slice(1);
+const MODE=(params.has('mod')||HASH==='mod')?'mod':(params.has('tela')||HASH==='tela')?'tela':'player';
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['mod','tela','jogador',''].includes(h))location.reload()});
 document.body.classList.add(MODE);
 
 /* ============ JOGADOR ============ */
@@ -768,7 +783,7 @@ function renderEditor(){
     <div class="oo">${q.options.map((o,j)=>`<div><input type="radio" name="c${i}" data-i="${i}" data-c="${j}" ${q.correct===j?'checked':''} title="Marcar como certa"><b style="width:16px">${L[j]}</b><input class="t" data-i="${i}" data-o="${j}" value="${esc(o)}"></div>`).join('')}</div>
     <p class="hint">Marque a bolinha da resposta certa.</p></div>`).join('')}</div>
   <button class="btn ghost" id="eAdd">+ Adicionar pergunta</button>
-  <div style="position:sticky;bottom:0;background:#fff;padding:14px 0;margin-top:14px;border-top:1px solid var(--line)"><button class="btn acc" id="eSave">Salvar perguntas</button></div></div>`;
+  <div style="position:sticky;bottom:0;background:#fff;padding:14px 0;margin-top:14px;border-top:1px solid var(--line)"><div class="row" style="flex-wrap:nowrap"><button class="btn acc" id="eSave" style="flex:1">Salvar perguntas</button><button class="btn" id="eDown" style="flex:1">Salvar e baixar arquivo atualizado</button></div><p class="hint center" style="margin-top:8px">O arquivo baixado (index.html) já vem com estas perguntas como padrão. É ele que vai para o Netlify/GitHub.</p></div></div>`;
   app.querySelectorAll('[data-f]').forEach(el=>el.oninput=el.onchange=()=>{const q=edQ[+el.dataset.i];q[el.dataset.f]=el.dataset.f==='points'?+el.value:el.value;if(el.dataset.f==='points')renderEditorKeep()});
   app.querySelectorAll('[data-o]').forEach(el=>el.oninput=()=>{edQ[+el.dataset.i].options[+el.dataset.o]=el.value});
   app.querySelectorAll('[data-c]').forEach(el=>el.onchange=()=>{edQ[+el.dataset.i].correct=+el.dataset.c});
@@ -778,13 +793,18 @@ function renderEditor(){
   $('#eAdd').onclick=()=>{edQ.push({id:'q'+uid(),text:'',options:['','','',''],correct:0,points:1});renderEditorKeep();setTimeout(()=>{const t=app.querySelectorAll('textarea');t[t.length-1].focus()},30)};
   $('#eDefault').onclick=e=>armed(e.target,()=>{edQ=clone(DEFAULT_Q);renderEditorKeep();toast('Perguntas originais carregadas. Clique em Salvar para aplicar.')});
   $('#eTitle').oninput=e=>edMeta.title=e.target.value;$('#eTimer').onchange=e=>edMeta.timer=+e.target.value;$('#ePin').oninput=e=>edMeta.pin=e.target.value;
-  $('#eSave').onclick=()=>{
+  const doSave=async(andDownload)=>{
     for(let i=0;i<edQ.length;i++){const q=edQ[i];if(!q.text.trim()){toast('Pergunta '+(i+1)+' está sem texto');return}if(q.options.some(o=>!String(o).trim())){toast('Pergunta '+(i+1)+' tem alternativa vazia');return}}
     if(!edMeta.pin.trim()){toast('Defina um PIN');return}
     const S=S_();let qIndex=S.qIndex;if(qIndex>=edQ.length)qIndex=edQ.length-1;
-    Store.setState({...S,questions:clone(edQ),title:edMeta.title.trim()||'Quiz Vertical Rio',timer:+edMeta.timer,pin:edMeta.pin.trim(),qIndex});
-    toast('Perguntas salvas');
+    const cfg={title:edMeta.title.trim()||'Quiz Vertical Rio',timer:+edMeta.timer,pin:edMeta.pin.trim(),questions:clone(edQ),savedAt:Date.now()};
+    Store.setState({...S,questions:clone(edQ),title:cfg.title,timer:cfg.timer,pin:cfg.pin,qIndex,_savedAt:cfg.savedAt});
+    const inCloud=await saveCloud(cfg);
+    toast(inCloud?'Perguntas salvas (inclusive na nuvem)':'Perguntas salvas');
+    if(andDownload)await downloadUpdated(cfg);
   };
+  $('#eSave').onclick=()=>doSave(false);
+  $('#eDown').onclick=()=>doSave(true);
 }
 function renderEditorKeep(){const y=window.scrollY;renderEditor();window.scrollTo(0,y)}
 
@@ -873,9 +893,9 @@ setInterval(tick,250);
   if(Store.mode==='local'){
     const b=baseURL();
     $('#bannerSlot').innerHTML='<div class="banner">Modo teste: funciona só neste navegador. Cada aba nova é um jogador diferente.<div class="row" style="justify-content:center;margin-top:8px;gap:8px">'
-      +(MODE!=='mod'?'<a class="btn sm" target="_blank" href="'+esc(b+'?mod')+'" style="text-decoration:none">Abrir painel do moderador ↗</a>':'')
-      +(MODE!=='player'?'<a class="btn ghost sm" target="_blank" href="'+esc(b)+'" style="text-decoration:none">Abrir tela de jogador ↗</a>':'')
-      +(MODE!=='tela'?'<a class="btn ghost sm" target="_blank" href="'+esc(b+'?tela')+'" style="text-decoration:none">Abrir telão ↗</a>':'')
+      +(MODE!=='mod'?'<a class="btn sm" href="#mod" style="text-decoration:none">Ir para o moderador</a>':'')
+      +(MODE!=='player'?'<a class="btn ghost sm" href="#jogador" style="text-decoration:none">Ir para jogador</a>':'')
+      +(MODE!=='tela'?'<a class="btn ghost sm" href="#tela" style="text-decoration:none">Ir para o telão</a>':'')
       +'</div></div>';
     idStore={get:()=>{try{return sessionStorage.getItem('vrq_me')}catch(e){return null}},set:v=>{try{v===null?sessionStorage.removeItem('vrq_me'):sessionStorage.setItem('vrq_me',v)}catch(e){}}};
   }else idStore={get:()=>lsGet('vrq_me'),set:v=>lsSet('vrq_me',v)};
@@ -884,6 +904,8 @@ setInterval(tick,250);
   const R0=MODE==='mod'?renderMod:MODE==='tela'?renderTela:renderPlayer;
   const R=()=>{if(Store.ready&&Store.online&&!Store.state&&!initDone){initDone=true;Store.setState(defaultState());return}R0()};
   Store.on(R);R();
+  initCloud();
+  Store.on(()=>{if(cloudCfg)applyCloud()});
 })();
 </script>
 </body>
