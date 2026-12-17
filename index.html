@@ -271,13 +271,14 @@ function armed(btn,fn){if(btn.dataset.armed){delete btn.dataset.armed;fn();retur
 function copy(txt){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copiado!')).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copiado!')}catch(e){}ta.remove()})}
 
 /* ============ CONEXÃO ============ */
+const DEFAULT_CFG={url:'https://vwyreenmxhrfpostpibg.supabase.co',key:'sb_publishable_Va57mfqfZLscFYPX44nquw_k8BzpbXL'};
 function getCfg(){
   const h=new URLSearchParams(location.hash.slice(1));const u=h.get('sb'),k=h.get('key');
   if(u&&k){const c={url:u,key:k};lsSet('vrq_cfg',JSON.stringify(c));return c}
-  if(h.get('teste')!==null){lsSet('vrq_cfg',null);return null}
-  try{return JSON.parse(lsGet('vrq_cfg')||'null')}catch(e){return null}
+  if(h.get('teste')!==null){lsSet('vrq_cfg','"off"');return null}
+  try{const c=JSON.parse(lsGet('vrq_cfg')||'null');if(c==='off')return null;return c||DEFAULT_CFG}catch(e){return DEFAULT_CFG}
 }
-function cfgHash(){const c=getCfg();return c?'#sb='+encodeURIComponent(c.url)+'&key='+encodeURIComponent(c.key):''}
+function cfgHash(){const c=getCfg();return c&&c.url!==DEFAULT_CFG.url?'#sb='+encodeURIComponent(c.url)+'&key='+encodeURIComponent(c.key):''}
 function baseURL(){return location.href.split('#')[0].split('?')[0]}
 
 const Store={
@@ -820,7 +821,7 @@ function buildShare(){
   $('#app').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
   $('#cSave').onclick=()=>{const u=$('#cUrl').value.trim().replace(/\/+$/,''),k=$('#cKey').value.trim();if(!/^https:\/\//.test(u)||!k){toast('Preencha a URL (https://…) e a chave');return}
     location.href=baseURL()+'?mod#sb='+encodeURIComponent(u)+'&key='+encodeURIComponent(k);setTimeout(()=>location.reload(),50)};
-  if($('#cOff'))$('#cOff').onclick=()=>{lsSet('vrq_cfg',null);location.href=baseURL()+'?mod#teste';setTimeout(()=>location.reload(),50)};
+  if($('#cOff'))$('#cOff').onclick=()=>{lsSet('vrq_cfg','"off"');location.href=baseURL()+'?mod#teste';setTimeout(()=>location.reload(),50)};
 }
 
 /* ============ TELÃO ============ */
